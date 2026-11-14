@@ -8,7 +8,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 
-
 # start the service in its own process and pass it the request
 def send(request):
     result = subprocess.run([sys.executable, "-m", "service.core"], cwd=ROOT,
@@ -17,14 +16,11 @@ def send(request):
         return {"ok": False, "error": "service_failed"}
     return json.loads(result.stdout)
 
-
 def detect(token, text):
     return send({"token": token, "action": "detect", "text": text})
 
-
 def read_logs(token):
     return send({"token": token, "action": "read_logs"})
-
 
 if __name__ == "__main__":
     if len(sys.argv) == 4 and sys.argv[1] == "detect":

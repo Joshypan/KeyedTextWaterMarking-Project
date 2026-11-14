@@ -1,11 +1,10 @@
-#   python3 -m service.admin     # fresh state, accounts submitter1 and auditor1
+# python3 -m service.admin     # fresh state, accounts submitter1 and auditor1
 import secrets
 import shutil
 
 from service.core import read_json, state_dir, write_json
 
 ACCOUNTS = {"submitter1": "submitter", "auditor1": "auditor"}
-
 
 # Returns {account: token}
 def init():
@@ -25,7 +24,6 @@ def init():
     write_json(folder / "accounts.json", accounts)
     return tokens
 
-
 # mode is "score" or "binary"
 def configure(mode="score", rate_limit_on=True, requests=20, window_seconds=60):
     config = {
@@ -33,7 +31,6 @@ def configure(mode="score", rate_limit_on=True, requests=20, window_seconds=60):
         "rate_limit": {"enabled": rate_limit_on, "requests": requests, "window_seconds": window_seconds},
     }
     write_json(state_dir() / "config.json", config)
-
 
 # Clear request counters and the log and restart the simulated clock
 def reset():
@@ -43,13 +40,11 @@ def reset():
     if log.exists():
         log.unlink()
 
-
 # Move the simulated clock forward by seconds
 def advance(seconds):
     clock = read_json(state_dir() / "clock.json")
     clock["now"] += seconds
     write_json(state_dir() / "clock.json", clock)
-
 
 if __name__ == "__main__":
     tokens = init()

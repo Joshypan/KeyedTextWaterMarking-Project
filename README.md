@@ -81,6 +81,25 @@ This scores the evaluation set with the frozen settings and reports the false-po
 python3 evaluate.py evaluate --key keys/key.hex
 ```
 
+# Milestone 2: detection service
+
+**Commands**
+
+Create the state folder and the two accounts, tokens are located in `service_state/tokens/`):
+```bash
+python3 -m service.admin
+```
+
+Submit a passage:
+```bash
+python3 client.py detect "$(cat service_state/tokens/submitter1.token)" data/passages/eva_wm_01.txt
+```
+
+Read the log as the auditor:
+```bash
+python3 client.py logs "$(cat service_state/tokens/auditor1.token)"
+```
+
 # Owner
 Joshua Panchana Cedeno
 
