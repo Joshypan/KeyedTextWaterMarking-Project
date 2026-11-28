@@ -100,11 +100,15 @@ Read the log as the auditor:
 python3 client.py logs "$(cat service_state/tokens/auditor1.token)"
 ```
 
+**Attacks (section 5.2)**
+
+Run the removal attack, the key-access forgery and the query-access forgery under configurations A, B and C. `driver.py` resets the service state and applies the configuration for each run. A finished run is not overwritten, move `results/attacks/` away to run again.
+```bash
+python3 run_attacks.py
+```
+
 # Owner
 Joshua Panchana Cedeno
 
 I designed the project, collected the books, and wrote and ran the scripts, with help from Claude on prepare_text.py and evaluate.py, I wrote the pseudocode and Claude helped fill gaps. Claude also acted as the quality reviewer: at my request, it compared each original with my edited version and answered the meaning and readability questions without seeing scores or detector decisions. I ensured to organize the files and data to be easy to find and read for this report. I utilized my resources to check code output and see that the results were what I desired. I implemented key.py, test_detector.py, the file organization, the structured csv files (with the help of Claude), and detector.py (with the help of Claude). Detector.py was the difficult portion of this milestone due to the fact that you have to define what a "word" is and how to handle exceptions such as hyphens, then to make sure it is consistent. Claude aided in this file by providing advice on those use cases and error handling.
 All commits can be seen on the GitHub repo in the README.
-
-# Milestone 
-1
