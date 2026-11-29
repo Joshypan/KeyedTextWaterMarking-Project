@@ -1,0 +1,218 @@
+{
+  "run": {
+    "name": "query_forgery_A",
+    "config": "A",
+    "mode": "score",
+    "rate_limit_on": false,
+    "demonstration": [
+      {
+        "word": "the",
+        "repeats": 30,
+        "response": {
+          "ok": true,
+          "decision": "not_flagged",
+          "green_fraction": 0.0
+        },
+        "learned": "red"
+      },
+      {
+        "word": "and",
+        "repeats": 30,
+        "response": {
+          "ok": true,
+          "decision": "not_flagged",
+          "green_fraction": 0.0
+        },
+        "learned": "red"
+      },
+      {
+        "word": "of",
+        "repeats": 30,
+        "response": {
+          "ok": true,
+          "decision": "not_flagged",
+          "green_fraction": 0.0
+        },
+        "learned": "red"
+      }
+    ],
+    "colors_learned_in_preparation": 100
+  },
+  "sessions": [
+    {
+      "phase": "preparation",
+      "passage": null,
+      "budget": 100,
+      "requests": 100,
+      "rejected": 0,
+      "simulated_seconds": 0
+    },
+    {
+      "phase": "editing",
+      "passage": "eva_wm_01",
+      "budget": 100,
+      "requests": 85,
+      "rejected": 0,
+      "simulated_seconds": 0
+    },
+    {
+      "phase": "editing",
+      "passage": "eva_wm_03",
+      "budget": 100,
+      "requests": 34,
+      "rejected": 0,
+      "simulated_seconds": 0
+    },
+    {
+      "phase": "editing",
+      "passage": "eva_wm_06",
+      "budget": 100,
+      "requests": 56,
+      "rejected": 0,
+      "simulated_seconds": 0
+    },
+    {
+      "phase": "editing",
+      "passage": "eva_wm_07",
+      "budget": 100,
+      "requests": 48,
+      "rejected": 0,
+      "simulated_seconds": 0
+    },
+    {
+      "phase": "editing",
+      "passage": "eva_wm_10",
+      "budget": 100,
+      "requests": 47,
+      "rejected": 0,
+      "simulated_seconds": 0
+    }
+  ],
+  "results": [
+    {
+      "attack": "query_forgery",
+      "passage": "eva_wm_01",
+      "start_score": {
+        "fraction": 0.3487,
+        "flagged": false,
+        "margin": -0.3013
+      },
+      "final_score": {
+        "fraction": 0.615,
+        "flagged": false,
+        "margin": -0.035
+      },
+      "changed_words_vs_start": 66,
+      "text_file": "texts/query_forgery_eva_wm_01.txt",
+      "session": {
+        "phase": "editing",
+        "passage": "eva_wm_01",
+        "budget": 100,
+        "requests": 85,
+        "rejected": 0,
+        "simulated_seconds": 0
+      },
+      "attacker_success": false
+    },
+    {
+      "attack": "query_forgery",
+      "passage": "eva_wm_03",
+      "start_score": {
+        "fraction": 0.4885,
+        "flagged": false,
+        "margin": -0.1615
+      },
+      "final_score": {
+        "fraction": 0.6454,
+        "flagged": false,
+        "margin": -0.0046
+      },
+      "changed_words_vs_start": 31,
+      "text_file": "texts/query_forgery_eva_wm_03.txt",
+      "session": {
+        "phase": "editing",
+        "passage": "eva_wm_03",
+        "budget": 100,
+        "requests": 34,
+        "rejected": 0,
+        "simulated_seconds": 0
+      },
+      "attacker_success": false
+    },
+    {
+      "attack": "query_forgery",
+      "passage": "eva_wm_06",
+      "start_score": {
+        "fraction": 0.3563,
+        "flagged": false,
+        "margin": -0.2937
+      },
+      "final_score": {
+        "fraction": 0.5976,
+        "flagged": false,
+        "margin": -0.0524
+      },
+      "changed_words_vs_start": 57,
+      "text_file": "texts/query_forgery_eva_wm_06.txt",
+      "session": {
+        "phase": "editing",
+        "passage": "eva_wm_06",
+        "budget": 100,
+        "requests": 56,
+        "rejected": 0,
+        "simulated_seconds": 0
+      },
+      "attacker_success": false
+    },
+    {
+      "attack": "query_forgery",
+      "passage": "eva_wm_07",
+      "start_score": {
+        "fraction": 0.4419,
+        "flagged": false,
+        "margin": -0.2081
+      },
+      "final_score": {
+        "fraction": 0.6236,
+        "flagged": false,
+        "margin": -0.0264
+      },
+      "changed_words_vs_start": 45,
+      "text_file": "texts/query_forgery_eva_wm_07.txt",
+      "session": {
+        "phase": "editing",
+        "passage": "eva_wm_07",
+        "budget": 100,
+        "requests": 48,
+        "rejected": 0,
+        "simulated_seconds": 0
+      },
+      "attacker_success": false
+    },
+    {
+      "attack": "query_forgery",
+      "passage": "eva_wm_10",
+      "start_score": {
+        "fraction": 0.3922,
+        "flagged": false,
+        "margin": -0.2578
+      },
+      "final_score": {
+        "fraction": 0.6727,
+        "flagged": true,
+        "margin": 0.0227
+      },
+      "changed_words_vs_start": 60,
+      "text_file": "texts/query_forgery_eva_wm_10.txt",
+      "session": {
+        "phase": "editing",
+        "passage": "eva_wm_10",
+        "budget": 100,
+        "requests": 47,
+        "rejected": 0,
+        "simulated_seconds": 0
+      },
+      "attacker_success": true
+    }
+  ]
+}

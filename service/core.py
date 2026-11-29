@@ -11,28 +11,23 @@ SETTINGS = ROOT / "results" / "settings.json"
 # what each role is allowed to do
 ROLES = {"submitter": ["detect"], "auditor": ["detect", "read_logs"]}
 
-
 # folder that holds accounts, config, counters, clock and log
 def state_dir():
     if "WM_STATE_DIR" in os.environ:
         return Path(os.environ["WM_STATE_DIR"])
     return ROOT / "service_state"
 
-
 def read_json(path):
     return json.loads(path.read_text())
 
-
 def write_json(path, data):
     path.write_text(json.dumps(data, indent=2))
-
 
 # add one line to the log, then send the response back
 def finish(entry, response):
     with open(state_dir() / "log.jsonl", "a") as f:
         f.write(json.dumps(entry) + "\n")
     return response
-
 
 # saved to disk so it survives client restarts
 def check_rate_limit(account, now):
@@ -72,14 +67,12 @@ def detect(text):
         response["green_fraction"] = round(score.fraction, 4)
     return response
 
-
 def read_logs():
     log = state_dir() / "log.jsonl"
     if not log.exists():
         return {"ok": True, "entries": []}
     entries = [json.loads(line) for line in log.read_text().splitlines()]
     return {"ok": True, "entries": entries}
-
 
 def handle(request):
     now = read_json(state_dir() / "clock.json")["now"]
@@ -117,7 +110,6 @@ def handle(request):
         return finish(entry, {"ok": False, "error": "empty_input"})
     entry["outcome"] = response["decision"]
     return finish(entry, response)
-
 
 # one JSON request comes in on stdin, one JSON response goes out on stdout
 if __name__ == "__main__":
