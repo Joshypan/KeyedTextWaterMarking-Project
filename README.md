@@ -102,7 +102,7 @@ python3 client.py logs "$(cat service_state/tokens/auditor1.token)"
 
 **Attacks (section 5.2)**
 
-Run the removal attack, the key-access forgery and the query-access forgery under configurations A, B and C. `driver.py` resets the service state and applies the configuration for each run. A finished run is not overwritten, move `results/attacks/` away to run again.
+Run the removal attack, the key-access forgery and the query-access forgery under configurations A, B and C. `driver.py` resets the service state and applies the configuration for each run. A finished run is not overwritten, move `results/attacks/` away to run again. Running again also overwrites `review/attacks/quality_reviews.csv` with a blank sheet, you must copy it somewhere first to keep the filled in notes.
 ```bash
 python3 run_attacks.py
 ```
