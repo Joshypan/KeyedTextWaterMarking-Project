@@ -1,5 +1,5 @@
 # KeyedTextWaterMarking-Project
-Text watermarking embeds a detectable signal in text. In a keyed scheme, the signal depends on a secret key. A detector reports a match to that signal. Authorship and policy violations require separate evidence. The full method and results are in `Milestone1_Report.docx`. All was done assuming the attacker does not have access to the key.
+Text watermarking embeds a detectable signal in text. In a keyed scheme, the signal depends on a secret key. A detector reports a match to that signal. Authorship and policy violations require separate evidence. The full method and results are in `Milestone1_Report.docx`. Milestone 1 was done assuming the attacker does not have access to the key.
 
 [Github Repo](https://github.com/Joshypan/KeyedTextWaterMarking-Project)
 
@@ -111,4 +111,7 @@ python3 run_attacks.py
 Joshua Panchana Cedeno
 
 I designed the project, collected the books, and wrote and ran the scripts, with help from Claude on prepare_text.py and evaluate.py, I wrote the pseudocode and Claude helped fill gaps. Claude also acted as the quality reviewer: at my request, it compared each original with my edited version and answered the meaning and readability questions without seeing scores or detector decisions. I ensured to organize the files and data to be easy to find and read for this report. I utilized my resources to check code output and see that the results were what I desired. I implemented key.py, test_detector.py, the file organization, the structured csv files (with the help of Claude), and detector.py (with the help of Claude). Detector.py was the difficult portion of this milestone due to the fact that you have to define what a "word" is and how to handle exceptions such as hyphens, then to make sure it is consistent. Claude aided in this file by providing advice on those use cases and error handling.
+
+For Milestone 2, I built the detection service with Claude's help. It has two accounts with random tokens and two roles (submitter and auditor), a account rate limit, a log that leaves out the text and the score, and a score mode and a binary mode. I was stuck on how to set up the attack functions, so Claude wrote pseudocode with me and helped turn it into driver.py, run_attacks.py and the three attack files (removal, forgery with the key and forgery with query access). Claude and I also built the synonym list from the passages without looking at any word colors. A separate Claude agent was the quality reviewer for the attack outputs. It only saw shuffled before and after pairs, with no attack names, scores, decisions or targets. I checked and analyzed the results to then create the report.
+
 All commits can be seen on the GitHub repo in the README.
